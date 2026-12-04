@@ -20,7 +20,19 @@
     <meta property="og:description" content="Especialistas em contabilidade para nutrição. Economize impostos e regularize seu consultório.">
     <meta property="og:url" content="https://www.confront.com.br/">
     <meta property="og:site_name" content="CONFRONT Contabilidade">
-    <meta property="og:image" content="https://www.confront.com.br/assets/destaque-performance.jpg">
+    <meta property="og:image" content="https://www.confront.com.br/assets/og-confront.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CONFRONT - Contabilidade para Nutricionistas">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CONFRONT | Contabilidade para Nutricionistas">
+    <meta name="twitter:description" content="Especialistas em contabilidade para nutrição. Economize impostos e regularize seu consultório.">
+    <meta name="twitter:image" content="https://www.confront.com.br/assets/og-confront.jpg">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="author" content="CONFRONT Contabilidade">
 
     <!-- DADOS ESTRUTURADOS (JSON-LD) -->
     <script type="application/ld+json">
@@ -47,7 +59,66 @@
     }
     </script>
 
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.png">
+    <!-- PERGUNTAS FREQUENTES (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "A Confront atende apenas nutricionistas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Somos especialistas na área da nutrição: entendemos a legislação, os benefícios fiscais e a rotina da profissão. Cerca de 90% dos nossos clientes são da área. Também atendemos outros negócios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso de contador para abrir empresa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A única exceção é o MEI — e o CNAE de nutricionista não é permitido no MEI. Para abrir uma Microempresa (ME) ou EPP a lei exige um contador responsável técnico, e nós cuidamos disso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o atendimento da Confront?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O atendimento é humanizado e multicanal: WhatsApp, e-mail, vídeo ou telefone, sempre com um contador. Sem robôs e sem fila de tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Já tenho contador. Como faço para trocar para a Confront?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nós conduzimos a portabilidade técnica, sem custo. É preciso comunicar o contador atual e solicitar formalmente a transferência da responsabilidade técnica — essa conversa é feita por nós, com você acompanhando cada passo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nutricionista pode ser MEI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Nutrição é profissão regulamentada e o CNAE de nutricionista não é aceito no MEI. Usar um CNAE genérico para se enquadrar sujeita o profissional a multas da Receita Federal e do CRN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto uma nutricionista paga de imposto com CNPJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No Simples Nacional a alíquota pode começar em 6% (Anexo III) ou em 15,5% (Anexo V), dependendo do Fator R — a razão entre a folha, incluindo pró-labore, e a receita dos últimos 12 meses. Acima de 28%, vale o Anexo III. Calibrar o pró-labore é o que decide isso."
+      }
+    }
+  ]
+}
+    </script>
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -300,30 +371,37 @@
         <nav class="container mx-auto px-6 h-20 flex justify-between items-center relative z-50">
             
             <a href="#" class="group flex items-center gap-3">
-                <img src="assets/logo.svg" alt="Confront Contabilidade" class="h-14 w-auto">
+                <img src="assets/logo.svg" alt="CONFRONT Contabilidade" class="h-14 w-auto" width="190" height="56" fetchpriority="high">
             </a>
 
-            <!-- Menu Desktop -->
-            <div class="hidden md:flex items-center gap-8">
+            <!-- Menu Desktop (aparece a partir de telas grandes: com Simulador,
+                 Precificação e Área do Cliente o menu não cabe em tablet) -->
+            <div class="hidden lg:flex items-center gap-7">
                 <a href="#quem-somos" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Quem Somos</a>
                 <a href="#servicos" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Serviços</a>
                 <a href="#metodo" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Como Funciona</a>
                 <a href="#faq" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Dúvidas</a>
-                <!-- Botão Calculadora -->
-                <button id="nav-open-calc" class="text-sm font-medium text-brand hover:text-white transition-colors flex items-center gap-2">
+                <!-- Simulador e Precificação têm página própria -->
+                <a href="simulador/" class="text-sm font-medium text-brand hover:text-white transition-colors flex items-center gap-2">
                     <i class="fas fa-calculator"></i> Simulador
-                </button>
-                
+                </a>
+                <a href="precificacao/" class="text-sm font-medium text-brand hover:text-white transition-colors flex items-center gap-2">
+                    <i class="fas fa-tags"></i> Precificação
+                </a>
             </div>
 
-            <div class="hidden md:flex gap-4">
+            <div class="hidden lg:flex gap-6">
+                <!-- Área do Cliente: vai direto para a tela de login do sistema -->
+                <a href="https://app.confront.com.br" class="text-sm font-bold text-white hover:text-brand transition-colors flex items-center gap-2">
+                    <i class="fas fa-lock"></i> Área do Cliente
+                </a>
                 <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+tenho+d%C3%BAvidas+relacionadas+a+contabilidade." target="_blank" class="text-sm font-bold text-white hover:text-brand transition-colors flex items-center gap-2">
                     <i class="fab fa-whatsapp"></i> Falar com a Confront
                 </a>
             </div>
 
             <!-- Botão Hamburguer -->
-            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl z-50 transition-colors">
+            <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl z-50 transition-colors">
                 <i class="fas fa-bars"></i>
             </button>
         </nav>
@@ -338,10 +416,15 @@
             <a href="#servicos" class="text-2xl font-bold text-white mobile-link">Serviços</a>
             <a href="#metodo" class="text-2xl font-bold text-white mobile-link">Como Funciona</a>
             <a href="#faq" class="text-2xl font-bold text-white mobile-link">Dúvidas</a>
-            <!-- Botão Mobile -->
-            <button id="mobile-open-calc" class="text-2xl font-bold text-brand mobile-link">
+            <a href="simulador/" class="text-2xl font-bold text-brand mobile-link">
                 <i class="fas fa-calculator"></i> Simulador
-            </button>
+            </a>
+            <a href="precificacao/" class="text-2xl font-bold text-brand mobile-link">
+                <i class="fas fa-tags"></i> Precificação
+            </a>
+            <a href="https://app.confront.com.br" class="text-2xl font-bold text-white mobile-link">
+                <i class="fas fa-lock"></i> Área do Cliente
+            </a>
             <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+tenho+d%C3%BAvidas+relacionadas+a+contabilidade." target="_blank" class="btn-primary w-full justify-center">Falar no WhatsApp</a>
         </div>
 
@@ -376,10 +459,10 @@
                         </p>
                         
                         <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+gostaria+de+saber+mais+para+abertura+de+empresa." target="_blank" class="btn-primary">
+                            <a href="diagnostico/" class="btn-primary">
                                 <i class="fas fa-rocket"></i> Quero Abrir Empresa
                             </a>
-                            <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+gostaria+de+saber+mais+para+trocar+de+contabilidade." target="_blank" class="btn-outline">
+                            <a href="diagnostico/" class="btn-outline">
                                 <i class="fas fa-sync-alt"></i> Trocar de Contador
                             </a>
                         </div>
@@ -445,6 +528,62 @@
             </div>
         </section>
 
+        <!-- SIMULADOR (PRÉVIA)
+             Mesma conta da página /simulador/ (assets/js/simulador.js). Só o
+             faturamento muda aqui; o pró-labore acompanha em 28% (o mínimo do
+             Fator R) e os custos ficam nos valores padrão do simulador. -->
+        <section id="simulador" class="py-24 bg-dark-base border-b border-dark-border">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal text-center lg:text-left">
+                        <h2 class="text-4xl md:text-6xl font-anton text-white tracking-tighter mb-4 uppercase">
+                            SIMULADOR <span class="text-brand">FISCAL</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-8">Compare PF vs PJ em tempo real.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="simulador/" class="btn-primary justify-center"><i class="fas fa-calculator"></i> Simulador</a>
+                            <a href="precificacao/" class="btn-outline text-center"><i class="fas fa-tags"></i> Precificação</a>
+                        </div>
+                    </div>
+
+                    <div class="reveal" style="transition-delay: 0.2s;">
+                        <div class="bg-dark-card border border-brand/20 rounded-2xl p-6 md:p-8 shadow-2xl shadow-brand/10">
+                            <label for="mini_range" class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Faturamento Mensal (R$)</label>
+                            <div class="flex items-baseline justify-between gap-4 mb-2">
+                                <span id="mini_fat_txt" class="text-3xl md:text-4xl font-anton text-white tracking-tighter whitespace-nowrap"></span>
+                                <span class="text-[10px] font-bold text-gray-500 uppercase whitespace-nowrap">Pró-labore 28%</span>
+                            </div>
+                            <input id="mini_range" type="range" min="2000" max="30000" step="500" value="6000" class="w-full mb-6" style="accent-color: #CCFF00;">
+                            <input type="hidden" id="mini_faturamento" value="6000">
+                            <input type="hidden" id="mini_prolabore" value="1680">
+                            <input type="hidden" id="mini_custoPJ" value="500">
+                            <input type="hidden" id="mini_custoPF" value="200">
+
+                            <div id="mini_card-pj" class="bg-black/40 border border-white/10 rounded-xl p-4 mb-3 transition-all duration-300">
+                                <div class="flex justify-between items-center gap-4 mb-2">
+                                    <span class="text-brand font-bold uppercase tracking-widest text-[9px]">Cenário PJ</span>
+                                    <span class="flex items-baseline gap-2"><span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span><span id="mini_res_pj_liq" class="text-xl font-anton text-white tracking-tighter whitespace-nowrap"></span></span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pj" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0"></div></div>
+                            </div>
+                            <div id="mini_card-pf" class="bg-black/40 border border-white/10 rounded-xl p-4 transition-all duration-300">
+                                <div class="flex justify-between items-center gap-4 mb-2">
+                                    <span class="text-white font-bold uppercase tracking-widest text-[9px]">Cenário Autônomo</span>
+                                    <span class="flex items-baseline gap-2"><span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span><span id="mini_res_pf_liq" class="text-xl font-anton text-white tracking-tighter whitespace-nowrap"></span></span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pf" class="h-full bg-gray-500 rounded-full transition-all duration-300" style="width: 0"></div></div>
+                            </div>
+
+                            <div class="mt-5 p-4 rounded-xl bg-brand/5 border border-brand/20 text-center">
+                                <div id="mini_vencedor-text" class="text-xl md:text-2xl font-anton text-brand tracking-tighter uppercase">--</div>
+                                <p id="mini_vencedor-economia" class="text-white text-xs mt-1"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- QUEM SOMOS -->
         <section id="quem-somos" class="py-16 relative bg-dark-base border-t border-dark-border">
             <div class="container mx-auto px-6">
@@ -454,7 +593,7 @@
                         <div class="absolute -inset-1 bg-brand neon-border opacity-20 blur transition-opacity duration-500"></div>
                         <div class="relative aspect-[3/4] overflow-hidden bg-dark-card border border-dark-border">
                             
-                            <img src="assets/foto-profissional.jpg" 
+                            <img src="assets/foto-profissional.jpg" width="1100" height="1491" loading="lazy" decoding="async" 
                                  alt="Lucas Barauna" 
                                  class="w-full h-full object-cover hover-color-img" />
                             
@@ -632,7 +771,7 @@
                 <div class="relative rounded-2xl overflow-hidden aspect-video md:aspect-[21/9] border border-dark-border group interactive-element">
                     <div class="absolute inset-0 border-2 border-brand opacity-0 neon-border transition-opacity duration-700 z-20 pointer-events-none"></div>
                     
-                    <img src= "assets/foto-surf.jpg"
+                    <img src="assets/foto-surf.jpg" width="1800" height="1043" loading="lazy" decoding="async"
                          alt="Pista de Atletismo - Superação" 
                          class="w-full h-full object-cover filter grayscale contrast-125 transition-all duration-1000 hover-color-img">
                     
@@ -677,7 +816,7 @@
                 <p class="text-black/80 text-xl font-medium max-w-2xl mx-auto mb-10">
                     Confront, você e seu negócio juntos.
                 </p>
-                <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+tenho+d%C3%BAvidas+relacionadas+a+contabilidade." target="_blank" class="inline-block bg-black text-white px-10 py-5 rounded-lg text-lg font-bold hover:scale-105 transition-transform shadow-2xl">
+                <a href="diagnostico/" class="inline-block bg-black text-white px-10 py-5 rounded-lg text-lg font-bold hover:scale-105 transition-transform shadow-2xl">
                     FALAR NO WHATSAPP AGORA
                 </a>
             </div>
@@ -708,14 +847,17 @@
                         <li><a href="#servicos" class="hover:text-brand transition-colors">Nossos Serviços</a></li>
                         <li><a href="#metodo" class="hover:text-brand transition-colors">Como Funciona</a></li>
                         <li><a href="#faq" class="hover:text-brand transition-colors">Dúvidas Frequentes</a></li>
-                        <li><a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+sou+cliente+e+gostaria+de+atendimento." target="_blank" class="hover:text-brand transition-colors">Área do Cliente</a></li>
+                        <li><a href="diagnostico/" class="hover:text-brand transition-colors">Diagnóstico Gratuito</a></li>
+                        <li><a href="simulador/" class="hover:text-brand transition-colors">Simulador</a></li>
+                        <li><a href="precificacao/" class="hover:text-brand transition-colors">Precificação</a></li>
+                        <li><a href="https://app.confront.com.br" class="hover:text-brand transition-colors">Área do Cliente</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-white font-bold mb-6">Contato</h4>
                     <ul class="space-y-3 text-gray-500">
                         <li class="flex items-center gap-3"><i class="fab fa-whatsapp text-brand"></i><a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+tenho+d%C3%BAvidas+relacionadas+a+contabilidade." target="_blank" class="hover:text-white transition-colors">(47) 99681-6214</a></li>
-                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-brand"></i><a href="mailto:contato@confront.com.br" class="hover:text-white transition-colors">contato@confront.com.br</a></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-brand"></i><a href="mailto:contato@confront.com.br" class="hover:text-white transition-colors break-all">contato@confront.com.br</a></li>
                     </ul>
                 </div>
             </div>
@@ -757,256 +899,33 @@
         </div>
     </div>
 
-    <!-- 
-      MODAL CALCULADORA
-      Ajuste Mobile: items-start (alinhado ao topo) + pt-24 (respiro do topo) + pb-24 (respiro do teclado)
-      Ajuste Desktop: md:items-center (centralizado) + md:pt-4
-    -->
-    <div id="modal-calculadora" class="modal fixed inset-0 z-[60] flex items-start md:items-start justify-center p-4 overflow-y-auto pt-14 pb-14 md:py-10">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" id="calc-backdrop"></div>
-        <div class="modal-content relative bg-dark-card border border-brand/20 w-full max-w-5xl rounded-2xl p-6 md:p-10 shadow-2xl shadow-brand/10 my-10">
-            <button id="close-calc-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white z-20"><i class="fas fa-times text-xl"></i></button>
-            
-            <header class="text-center mb-10">
-                <h2 class="text-3xl md:text-5xl font-anton text-white tracking-tighter mb-2 uppercase">
-                    SIMULADOR <span class="text-brand">FISCAL</span>
-                </h2>
-                <p class="text-gray-400 text-sm">Compare PF vs PJ em tempo real.</p>
-            </header>
-
-            <div class="bg-white/5 border border-white/10 p-6 rounded-xl mb-8">
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Faturamento Mensal (R$)</label>
-                        <input type="number" id="modal_faturamento" class="calc-input" value="4000" oninput="calcularTudo('modal_')">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Pró-labore (R$) 28%</label>
-                        <input type="number" id="modal_prolabore" class="calc-input" value="1600" oninput="calcularTudo('modal_')">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Custos Fixos PJ (R$)</label>
-                        <input type="number" id="modal_custoPJ" class="calc-input" value="500" oninput="calcularTudo('modal_')">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Custos Autônomo (R$)</label>
-                        <input type="number" id="modal_custoPF" class="calc-input" value="200" oninput="calcularTudo('modal_')">
-                    </div>
-                </div>
-            </div>
-
-            <div id="modal_vencedor-box" class="mb-8 p-4 rounded-xl bg-brand/5 border border-brand/20 text-center">
-                <div id="modal_vencedor-text" class="text-2xl font-anton text-brand tracking-tighter uppercase">--</div>
-                <p id="modal_vencedor-economia" class="text-white text-xs mt-1">Insira os dados para simular.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-6">
-                <!-- Card PJ Modal -->
-                <div id="modal_card-pj" class="bg-black/40 border border-white/10 rounded-xl overflow-hidden transition-all duration-300">
-                    <div class="p-3 bg-brand flex justify-between items-center">
-                        <span class="text-black font-bold uppercase tracking-widest text-[9px]">Cenário PJ</span>
-                        <span id="modal_pj-tag" class="bg-black text-white text-[9px] px-2 py-0.5 rounded font-bold">FATOR R</span>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="memoria-row"><span class="memoria-label">Faturamento</span><span id="modal_res_pj_fat" class="font-mono text-white"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">INSS 11% (Pró Labore)</span><span id="modal_res_pj_inss" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">IRPF (Pró Labore)</span><span id="modal_res_pj_ir_final" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">Imposto DAS </span><span id="modal_res_pj_das" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">Custos Operacionais</span><span id="modal_res_pj_custos" class="font-mono highlight-red"></span></div>
-                        <div class="pt-4 border-t border-white/10 flex justify-between items-end">
-                            <span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span>
-                            <span id="modal_res_pj_liq" class="text-2xl font-anton text-white tracking-tighter"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card PF Modal -->
-                <div id="modal_card-pf" class="bg-black/40 border border-white/10 rounded-xl overflow-hidden transition-all duration-300">
-                    <div class="p-3 bg-white/10 flex justify-between items-center">
-                        <span class="text-white font-bold uppercase tracking-widest text-[9px]">Cenário Autônomo</span>
-                        <span class="bg-dark-base text-gray-500 text-[9px] px-2 py-0.5 rounded font-bold">PF REGULAR</span>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="memoria-row"><span class="memoria-label">Faturamento</span><span id="modal_res_pf_fat" class="font-mono text-white"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">INSS Autônomo 20%</span><span id="modal_res_pf_inss" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">IRPF Carnê-Leão</span><span id="modal_res_pf_ir_final" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">ISS Autônomo 3%</span><span id="modal_res_pf_iss" class="font-mono highlight-red"></span></div>
-                        <div class="memoria-row"><span class="memoria-label">Custos Operacionais</span><span id="modal_res_pf_custos" class="font-mono highlight-red"></span></div>
-                        <div class="pt-4 border-t border-white/10 flex justify-between items-end">
-                            <span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span>
-                            <span id="modal_res_pf_liq" class="text-2xl font-anton text-white tracking-tighter"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 text-center">
-                <a href="https://wa.me/5547996816214?text=Ol%C3%A1%2C+fiz+a+simula%C3%A7%C3%A3o+no+site+e+gostaria+de+entender+melhor." target="_blank" class="btn-primary">
-                    <i class="fab fa-whatsapp"></i> Quero esse resultado
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- Scripts -->
+    <!-- Motor do Simulador Fiscal: o mesmo da página /simulador/ -->
+    <script src="assets/js/simulador.js"></script>
     <script>
-        // --- MOTOR DE CÁLCULO ---
-        // Prefixo permite usar a mesma função para a calculadora da página (page_) e do modal (modal_)
-        function calcularTudo(prefix) {
-            const getVal = (id) => parseFloat(document.getElementById(prefix + id)?.value) || 0;
-            const setTxt = (id, txt) => { 
-                const el = document.getElementById(prefix + id);
-                if(el) el.innerText = txt; 
-            };
-            
-            const fat = getVal('faturamento');
-            const pro = getVal('prolabore');
-            const cPJ = getVal('custoPJ');
-            const cPF = getVal('custoPF');
-
-            if (fat === 0) return; // Evita cálculo zerado inicial
-
-            // --- Motor de Cálculo IRPF 2026 ---
-            function getMemoriaIRPF(rendimento) {
-                const descSimp = 564.80;
-                const base = Math.max(0, rendimento - descSimp);
-                let aliq = 0; let ded = 0; let faixa = "";
-
-                if (base <= 2428.80) { aliq = 0; ded = 0; faixa = "Isento"; }
-                else if (base <= 2826.65) { aliq = 0.075; ded = 182.16; faixa = "7,5%"; }
-                else if (base <= 3751.05) { aliq = 0.15; ded = 394.16; faixa = "15%"; }
-                else if (base <= 4664.68) { aliq = 0.225; ded = 675.49; faixa = "22,5%"; }
-                else { aliq = 0.275; ded = 908.73; faixa = "27,5%"; }
-
-                const irNormal = Math.max(0, (base * aliq) - ded);
-                let redLei = 0;
-
-                if (rendimento <= 5000) { redLei = irNormal; }
-                else if (rendimento <= 7350) { 
-                    redLei = 978.62 - (0.133145 * rendimento); 
-                }
-
-                return {
-                    base, aliq: aliq * 100, ded, faixa, redLei: Math.max(0, redLei), 
-                    final: Math.max(0, irNormal - redLei)
-                };
-            }
-
-            // --- TABELAS SIMPLES NACIONAL 2025 ---
-            // Formato: [LimiteSuperior, Aliquota, Dedução]
-            const tabelaAnexo3 = [
-                { limite: 180000, aliq: 0.060, ded: 0 },
-                { limite: 360000, aliq: 0.112, ded: 9360 },
-                { limite: 720000, aliq: 0.135, ded: 17640 },
-                { limite: 1800000, aliq: 0.160, ded: 35640 },
-                { limite: 3600000, aliq: 0.210, ded: 125640 },
-                { limite: 4800000, aliq: 0.330, ded: 648000 }
-            ];
-
-            const tabelaAnexo5 = [
-                { limite: 180000, aliq: 0.155, ded: 0 },
-                { limite: 360000, aliq: 0.180, ded: 4500 },
-                { limite: 720000, aliq: 0.195, ded: 9900 },
-                { limite: 1800000, aliq: 0.205, ded: 17100 },
-                { limite: 3600000, aliq: 0.230, ded: 62100 },
-                { limite: 4800000, aliq: 0.305, ded: 540000 }
-            ];
-
-            function calcularSimples(rbt12, tabela) {
-                // Encontrar a faixa
-                let faixa = tabela.find(f => rbt12 <= f.limite);
-                if (!faixa) faixa = tabela[tabela.length - 1]; // Pega a última se passar
-
-                // Fórmula: ((RBT12 * Aliq) - Ded) / RBT12
-                // Para a primeira faixa, a dedução é zero, então efetiva == nominal.
-                let aliqEfetiva = ((rbt12 * faixa.aliq) - faixa.ded) / rbt12;
-                
-                return aliqEfetiva;
-            }
-
-            // --- Cálculos PJ ---
-            // RBT12: Extrapolação do faturamento mensal para 12 meses
-            const rbt12 = fat * 12;
-
-            // Fator R: Prolabore / Faturamento Mensal
-            const fatorR = (pro / fat) >= 0.28;
-            
-            // Define qual tabela usar
-            let aliqEfetivaDAS = 0;
-            let nomeTabela = "";
-
-            if (fatorR) {
-                // Fator R >= 28% -> Anexo III
-                aliqEfetivaDAS = calcularSimples(rbt12, tabelaAnexo3);
-                nomeTabela = "ANEXO III (Reduzido)";
-            } else {
-                // Fator R < 28% -> Anexo V
-                aliqEfetivaDAS = calcularSimples(rbt12, tabelaAnexo5);
-                nomeTabela = "ANEXO V (Padrão)";
-            }
-
-            const das = fat * aliqEfetivaDAS;
-            const inssPJ = Math.min(pro, 8157.47) * 0.11;
-            const mPJ = getMemoriaIRPF(pro);
-            const liqPJ = fat - das - inssPJ - mPJ.final - cPJ;
-
-            // --- Cálculos PF ---
-            const inssPF = Math.min(fat, 8157.47) * 0.2;
-            const issPF = fat * 0.03;
-            const mPF = getMemoriaIRPF(fat);
-            const liqPF = fat - inssPF - issPF - mPF.final - cPF;
-
-            // --- Formatação ---
-            const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-            const fmtAliq = (v) => (v * 100).toFixed(2) + "%";
-
-            // --- Renderização PJ ---
-            setTxt('res_pj_fat', fmt(fat));
-            setTxt('res_pj_das', "- " + fmt(das));
-            setTxt('res_pj_inss', "- " + fmt(inssPJ));
-            setTxt('res_pj_ir_final', "- " + fmt(mPJ.final));
-            setTxt('res_pj_custos', "- " + fmt(cPJ));
-            setTxt('res_pj_liq', fmt(liqPJ));
-            setTxt('res_pj_efetiva', "Carga Real: " + (((fat-liqPJ-cPJ)/fat)*100).toFixed(1) + "%");
-            
-            // Mostra a alíquota efetiva calculada e qual anexo foi usado
-            setTxt('pj-tag', fatorR ? `FATOR R OK (${fmtAliq(aliqEfetivaDAS)})` : `${nomeTabela} (${fmtAliq(aliqEfetivaDAS)})`);
-            
-            // Para o modal que agrupa retenções
-            setTxt('res_pj_retidos', "- " + fmt(inssPJ + mPJ.final));
-
-            // --- Renderização PF ---
-            setTxt('res_pf_fat', fmt(fat));
-            setTxt('res_pf_inss', "- " + fmt(inssPF));
-            setTxt('res_pf_iss', "- " + fmt(issPF));
-            setTxt('res_pf_ir_final', "- " + fmt(mPF.final));
-            setTxt('res_pf_custos', "- " + fmt(cPF));
-            setTxt('res_pf_liq', fmt(liqPF));
-            setTxt('res_pf_efetiva', "Carga Real: " + (((fat-liqPF-cPF)/fat)*100).toFixed(1) + "%");
-
-            // --- Verdict ---
-            const vText = document.getElementById(prefix + 'vencedor-text');
-            const vEco = document.getElementById(prefix + 'vencedor-economia');
-            const cPJ_el = document.getElementById(prefix + 'card-pj');
-            const cPF_el = document.getElementById(prefix + 'card-pf');
-
-            if(vText && vEco && cPJ_el && cPF_el) {
-                if (liqPJ > liqPF) { // Lucro PJ Maior = Melhor
-                    vText.innerText = "ABRIR EMPRESA (PJ)";
-                    vText.classList.remove('text-gray-500'); vText.classList.add('text-brand');
-                    vEco.innerText = "Sua economia líquida é de " + fmt(liqPJ - liqPF) + " por mês.";
-                    cPJ_el.classList.add('card-active'); cPF_el.classList.remove('card-active');
-                } else {
-                    vText.innerText = "Existe a Vantagem financeira de ser autônomo (PF)";
-                    vText.classList.remove('text-brand'); vText.classList.add('text-gray-500');
-                    vEco.innerText = "Neste cenário, o CPF é " + fmt(liqPF - liqPJ) + " mais vantajoso.";
-                    cPF_el.classList.add('card-active'); cPJ_el.classList.remove('card-active');
-                }
-            }
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            calcularTudo('modal_');
+            // --- PRÉVIA DO SIMULADOR ---
+            // Só o faturamento muda; o pró-labore acompanha em 28% (mínimo do
+            // Fator R) e os custos ficam nos padrões do simulador.
+            const miniRange = document.getElementById('mini_range');
+            if (miniRange) {
+                const fmtMini = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const lerMini = (id) => parseFloat((document.getElementById(id).innerText || '').replace(/[^\d,-]/g, '').replace(',', '.')) || 0;
+                const atualizaMini = () => {
+                    const fat = Number(miniRange.value);
+                    document.getElementById('mini_faturamento').value = fat;
+                    document.getElementById('mini_prolabore').value = Math.ceil(fat * 0.28);
+                    document.getElementById('mini_fat_txt').innerText = fmtMini(fat);
+                    calcularTudo('mini_');
+                    const pj = lerMini('mini_res_pj_liq');
+                    const pf = lerMini('mini_res_pf_liq');
+                    const maior = Math.max(pj, pf, 1);
+                    document.getElementById('mini_barra_pj').style.width = Math.max(3, (pj / maior) * 100) + '%';
+                    document.getElementById('mini_barra_pf').style.width = Math.max(3, (pf / maior) * 100) + '%';
+                };
+                miniRange.addEventListener('input', atualizaMini);
+                atualizaMini();
+            }
             
             // --- MODAL LÓGICA (Genérica para os dois modais) ---
             function setupModal(modalId, openBtns, closeId, backdropId) {
@@ -1039,8 +958,6 @@
             // Modal Incentivo
             setupModal('modal-incentivo', ['open-modal-btn'], 'close-modal-btn', 'modal-backdrop');
 
-            // Modal Calculadora (Botões Desktop e Mobile)
-            setupModal('modal-calculadora', ['nav-open-calc', 'mobile-open-calc'], 'close-calc-btn', 'calc-backdrop');
 
 
             // --- EFEITO IMAGEM ---

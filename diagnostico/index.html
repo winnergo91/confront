@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diagn&oacute;stico Gratuito | CONFRONT Contabilidade para Nutricionistas</title>
+<meta name="description" content="Responda 7 perguntas r&aacute;pidas e receba um diagn&oacute;stico da sua situa&ccedil;&atilde;o cont&aacute;bil. Especialistas em contabilidade para nutricionistas.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.confront.com.br/diagnostico/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagn&oacute;stico Gratuito | CONFRONT">
+<meta property="og:description" content="7 perguntas r&aacute;pidas para entender sua situa&ccedil;&atilde;o cont&aacute;bil. Leva menos de 1 minuto.">
+<meta property="og:url" content="https://www.confront.com.br/diagnostico/">
+<meta property="og:site_name" content="CONFRONT Contabilidade">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --neon:#CCFF00;
+    --neon-soft:rgba(204,255,0,.10);
+    --neon-line:rgba(204,255,0,.28);
+    --base:#050505;
+    --surface:#0F0F0F;
+    --card:#141414;
+    --border:#262626;
+    --text:#EDEDED;
+    --muted:#8A8A8A;
+    --red:#ff4d4d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--base);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
+
+  /* ---------- textura ---------- */
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow{
+    position:fixed;top:-220px;right:-180px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(204,255,0,.10) 0%,transparent 70%);
+    pointer-events:none;z-index:0;
+  }
+
+  /* ---------- topo ---------- */
+  .progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:#1a1a1a;z-index:60}
+  .progress-bar{height:100%;width:0%;background:var(--neon);transition:width .45s cubic-bezier(.4,0,.2,1);box-shadow:0 0 12px rgba(204,255,0,.5)}
+
+  .topbar{
+    position:fixed;top:0;left:0;right:0;height:76px;z-index:55;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;
+    background:rgba(5,5,5,.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .brand{display:flex;align-items:center;text-decoration:none;line-height:0}
+  .brand-logo{height:46px;width:auto;display:block}
+  @media (max-width:640px){ .brand-logo{height:38px} }
+  .back{
+    display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted);
+    text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid transparent;transition:.2s;
+  }
+  .back:hover{color:var(--neon);border-color:var(--border)}
+
+  /* ---------- palco ---------- */
+  .stage{
+    width:100%;max-width:760px;margin:0 auto;
+    padding:104px 22px 72px;
+  }
+  .step{display:none}
+  .step.active{
+    display:flex;flex-direction:column;justify-content:center;
+    min-height:calc(100dvh - 176px);
+    animation:entra .42s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes entra{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:none}
+  }
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--neon);
+    margin-bottom:14px;
+  }
+  .kicker::before{content:"";width:22px;height:1px;background:var(--neon);opacity:.6}
+
+  .step h2{font-size:clamp(1.5rem,4.4vw,2.15rem);font-weight:700;line-height:1.15;margin-bottom:10px}
+  .step h2 em{font-style:normal;color:var(--neon)}
+  .sub{color:var(--muted);font-size:.95rem;line-height:1.55;margin-bottom:26px;max-width:46ch}
+  .hint{color:#5f5f5f;font-size:.78rem;margin-top:14px}
+
+  /* ---------- opções ---------- */
+  .options{display:grid;grid-template-columns:1fr;gap:10px}
+  .options.two{grid-template-columns:1fr 1fr}
+  .opt{
+    position:relative;display:flex;align-items:flex-start;gap:13px;
+    background:var(--card);border:1px solid var(--border);border-radius:11px;
+    padding:16px 17px;cursor:pointer;transition:border-color .18s,background .18s,transform .12s;
+    text-align:left;width:100%;color:inherit;font:inherit;
+  }
+  .opt:hover{border-color:#3d3d3d;background:#181818}
+  .opt:active{transform:scale(.99)}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt .box{
+    flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:6px;
+    border:1.5px solid #3a3a3a;display:flex;align-items:center;justify-content:center;transition:.18s;
+  }
+  .opt .box svg{width:12px;height:12px;opacity:0;transform:scale(.6);transition:.18s;color:#000}
+  .opt .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .opt .txt strong{font-weight:600;font-size:.98rem;line-height:1.3}
+  .opt .txt small{font-size:.8rem;color:var(--muted);line-height:1.4;font-weight:400}
+  .opt.selected{border-color:var(--neon);background:var(--neon-soft)}
+  .opt.selected .box{background:var(--neon);border-color:var(--neon)}
+  .opt.selected .box svg{opacity:1;transform:scale(1)}
+
+  /* ---------- campos ---------- */
+  .field{margin-bottom:22px;max-width:480px}
+  .field label{display:block;font-size:.85rem;font-weight:500;color:#c9c9c9;margin-bottom:9px}
+  .field label span{color:#5f5f5f;font-weight:400}
+  .field input,.field textarea{
+    width:100%;background:transparent;border:none;border-bottom:2px solid var(--border);
+    color:var(--text);font-size:1.15rem;font-family:inherit;padding:11px 2px;outline:none;
+    transition:border-color .25s;resize:none;
+  }
+  .field textarea{font-size:1rem;min-height:76px;line-height:1.5}
+  .field input::placeholder,.field textarea::placeholder{color:#4a4a4a}
+  .field input:focus,.field textarea:focus{border-bottom-color:var(--neon)}
+  .reveal-field{display:none;margin-top:14px}
+  .reveal-field.on{display:block;animation:slideIn .28s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+  .error{color:var(--red);font-size:.85rem;margin-top:12px;display:none;align-items:center;gap:7px}
+  .error.on{display:flex}
+
+  /* ---------- botões ---------- */
+  .actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;
+    padding:14px 28px;border-radius:9px;border:none;cursor:pointer;
+    text-decoration:none;transition:.2s;
+  }
+  .btn-main{background:var(--neon);color:#000}
+  .btn-main:hover{background:#DFFF40;transform:translateY(-2px);box-shadow:0 0 22px rgba(204,255,0,.28)}
+  .btn-ghost{background:transparent;border:1px solid #2f2f2f;color:#bdbdbd;font-weight:600}
+  .btn-ghost:hover{border-color:#4a4a4a;color:#fff}
+  .btn-wa{background:#25D366;color:#04210f;width:100%;max-width:420px;padding:17px 28px;font-size:1rem}
+  .btn-wa:hover{background:#31e575;transform:translateY(-2px);box-shadow:0 0 26px rgba(37,211,102,.3)}
+  .btn svg{width:17px;height:17px}
+
+  /* ---------- final ---------- */
+  .final{max-width:620px;margin:0 auto;width:100%}
+  .final-badge{
+    display:inline-flex;align-items:center;gap:9px;background:var(--neon-soft);
+    border:1px solid var(--neon-line);color:var(--neon);
+    font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .final h2{font-size:clamp(1.6rem,5vw,2.3rem);margin-bottom:12px}
+  .final>p{color:#b0b0b0;font-size:1rem;line-height:1.6;margin-bottom:24px}
+
+  .notes{display:grid;gap:10px;margin-bottom:26px}
+  .note{
+    display:flex;gap:13px;background:var(--card);border:1px solid var(--border);
+    border-left:3px solid var(--neon);border-radius:10px;padding:15px 17px;text-align:left;
+  }
+  .note .ico{flex:0 0 auto;width:20px;height:20px;color:var(--neon);margin-top:2px}
+  .note .tt{display:block;font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;color:#fff;margin-bottom:4px}
+  .note p strong{color:#e2e2e2;font-weight:600}
+  .note p{font-size:.87rem;color:var(--muted);line-height:1.5}
+
+  .summary{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:18px 20px;margin-bottom:26px;text-align:left;
+  }
+  .summary h3{
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#666;
+    font-weight:700;margin-bottom:14px;
+  }
+  .row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid #1c1c1c;font-size:.87rem}
+  .row:last-child{border-bottom:none}
+  .row span:first-child{color:#707070;flex:0 0 auto}
+  .row span:last-child{color:var(--text);text-align:right;font-weight:500}
+
+  .fineprint{font-size:.76rem;color:#5a5a5a;line-height:1.55;margin-top:16px}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:640px){
+    .stage{padding:96px 18px 64px}
+    .step.active{justify-content:flex-start;min-height:calc(100dvh - 160px)}
+    .options.two{grid-template-columns:1fr}
+    .actions .btn{flex:1;min-width:130px}
+    .brand-name{font-size:.85rem}
+    .note{padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+  }
+
+  /* ---------- bloco de benefício ---------- */
+  .perk{
+    background:linear-gradient(135deg,rgba(204,255,0,.12),rgba(204,255,0,.04));
+    border:1px solid var(--neon);border-radius:12px;padding:20px;margin-bottom:22px;text-align:left;
+  }
+  .perk-tag{
+    display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;
+    font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:#000;background:var(--neon);padding:5px 11px;border-radius:999px;margin-bottom:12px;
+  }
+  .perk h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:8px;color:#fff}
+  .perk p{font-size:.9rem;color:#c8d9a0;line-height:1.55}
+  .perk p+p{margin-top:8px}
+  .perk .cond{font-size:.76rem;color:#8fa35f;margin-top:10px}
+
+  /* ---------- incluso para todos ---------- */
+  .incl{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:20px;margin-bottom:22px;text-align:left;
+  }
+  .incl h3{
+    font-family:'Space Grotesk',sans-serif;font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;color:#7d7d7d;font-weight:700;margin-bottom:16px;
+  }
+  .incl ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:11px 20px}
+  .incl li{display:flex;gap:9px;font-size:.87rem;line-height:1.4;color:#c4c4c4}
+  .incl li svg{flex:0 0 auto;width:15px;height:15px;color:var(--neon);margin-top:3px}
+  .incl li b{color:#fff;font-weight:600}
+  .incl .nota{font-size:.72rem;color:#565656;margin-top:14px;line-height:1.45}
+  @media (max-width:640px){ .incl ul{grid-template-columns:1fr} }
+
+  /* ---------- CTA do resultado ---------- */
+  .cta-wrap{margin:0 0 26px}
+  .cta-wrap .btn-wa{max-width:none}
+  .cta-fim{margin-top:4px}
+
+  /* ---------- barra de rolagem ---------- */
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:var(--base)}
+  ::-webkit-scrollbar-thumb{background:#2c2c2c;border-radius:5px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--neon)}
+  html{scrollbar-width:thin;scrollbar-color:#2c2c2c var(--base);scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="glow"></div>
+
+<div class="progress-track"><div class="progress-bar" id="bar"></div></div>
+
+<div class="topbar">
+  <a class="brand" href="../index.html" aria-label="Voltar para o site da Confront">
+  <svg class="brand-logo" viewBox="0 0 322.97 99.17" role="img" aria-label="CONFRONT Contabilidade">
+    <defs>
+      <style>
+        .cfl-1 {
+          fill: #fff;
+        }
+  
+        .cfl-2 {
+          fill-rule: evenodd;
+        }
+  
+        .cfl-2, .cfl-3 {
+          fill: #ccfe04;
+        }
+      </style>
+    </defs>
+    <g id="Camada_1-2" data-name="Camada 1">
+      <g id="LOGO-WHITECOLOR-VERTICAL">
+        <g>
+          <g>
+            <path class="cfl-1" d="M123.08,19.9c0-2.66,0-5.33.01-7.99,0-2.66.02-5.33,0-7.99,0-1.05.4-2.01,1.11-2.72.71-.74,1.68-1.2,2.8-1.2h31.78c.02.67.01,1.35,0,2.02,0,.81,0,1.62.01,2.44-.02.82-.7,1.49-1.5,1.49h-21.55c-.48,0-.88.34-.97.78-.03.07-.04.15-.04.23.01,1.17.01,2.34,0,3.51.01,1.44.01,2.88.01,4.31,0,1.44-.02,2.87-.01,4.31,0,.08.01.15,0,.23.12.45.5.78,1.01.78h23.03c.02.67.01,1.35,0,2.02,0,.82,0,1.63,0,2.44,0,.82-.68,1.48-1.5,1.48h-30.28c-2.15,0-3.95-1.77-3.93-3.92,0-.74,0-1.47,0-2.21Z"/>
+            <path class="cfl-1" d="M161.83,22.12c0-3.03,0-6.07,0-9.09,0-3.03,0-6.06,0-9.1,0-2.16,1.77-3.92,3.94-3.92h31.15c2.15,0,3.92,1.76,3.92,3.92,0,3.03,0,6.07,0,9.1,0,3.03,0,6.06,0,9.09,0,2.16-1.75,3.92-3.92,3.92h-31.15c-2.15,0-3.94-1.77-3.94-3.92ZM174.5,20.1h13.67c.57,0,1.01-.46,1.01-1.01,0-2.02,0-4.04,0-6.06,0-2.02,0-4.04,0-6.07,0-.55-.43-1.01-1-1.01h-13.69c-.55,0-.99.46-.99,1.01,0,2.03,0,4.04,0,6.07,0,2.02,0,4.04,0,6.06,0,.55.43,1.01,1,1.01Z"/>
+            <path class="cfl-1" d="M222.74,18.42c-2.42-2.23-4.87-4.44-7.27-6.67,0,2.38,0,4.77,0,7.15,0,2.38,0,4.76-.02,7.14h-11.63c0-4.34,0-8.68,0-13.02,0-4.34,0-8.68,0-13.02h10.32c.94,0,1.8.33,2.51.97,2.4,2.22,4.85,4.44,7.26,6.66,2.4,2.21,4.84,4.44,7.29,6.66,0-2.38,0-4.76,0-7.14,0-2.38,0-4.76,0-7.15h11.65c0,4.34,0,8.68,0,13.02,0,4.34,0,8.68,0,13.02h-10.36c-.9,0-1.76-.33-2.46-.96-2.44-2.22-4.88-4.45-7.29-6.67Z"/>
+          </g>
+          <g>
+            <path class="cfl-1" d="M134.71,52.02c0,1.52,0,3.03.02,4.55h-11.62c-.02-1.52-.02-3.03-.02-4.55s0-3.03,0-4.55c0-.32,0-.63,0-.95,0-2.01.02-4.02.01-6.03,0-2.01,0-4.02-.01-6.04,0-1.05.41-2.01,1.08-2.72.7-.74,1.71-1.21,2.81-1.21h31.78c.01.68,0,1.35.02,2.02,0,.81,0,1.62,0,2.44,0,.81-.68,1.48-1.5,1.48h-21.56c-.45,0-.88.34-1,.78.02.07-.02.15-.02.23,0,1.03,0,2.06.01,3.09h20.74c0,.67-.02,1.35,0,2.02v2.44c0,.82-.68,1.49-1.47,1.49h-19.28c0,.32,0,.63,0,.95,0,1.52,0,3.04,0,4.55Z"/>
+            <path class="cfl-1" d="M179.01,48.63h-5.18c0,.75,0,1.49,0,2.24,0,1.9.01,3.8,0,5.71h-11.65c.02-1.9.01-3.8,0-5.71,0-1.2,0-2.41,0-3.62,0-2.78,0-5.58-.01-8.36,0-2.79,0-5.58-.01-8.36h32.89c2.16,0,3.92,1.77,3.92,3.93,0,1.71,0,3.42,0,5.13s.01,3.42,0,5.13c.02,2.16-1.75,3.92-3.91,3.92h-2.73c1.08,1.32,2.21,2.64,3.32,3.97,1.09,1.31,2.2,2.65,3.32,3.97h-11.9c-.9,0-1.69-.37-2.26-1.05-1.94-2.3-3.89-4.59-5.79-6.89ZM186.31,42.68c.55,0,1-.45,1-1.01,0-1.39-.01-2.79,0-4.19,0-.56-.45-1.01-.99-1.01h-12.51c.02,2.07.02,4.14.02,6.21h12.49Z"/>
+            <path class="cfl-1" d="M201.59,52.64c0-3.03,0-6.07,0-9.09,0-3.03,0-6.06,0-9.1,0-2.16,1.77-3.92,3.94-3.92h31.15c2.15,0,3.92,1.76,3.92,3.92,0,3.03,0,6.07,0,9.1,0,3.03,0,6.06,0,9.09,0,2.16-1.75,3.92-3.92,3.92h-31.15c-2.15,0-3.94-1.77-3.94-3.92ZM214.26,50.62h13.67c.57,0,1.01-.46,1.01-1.01,0-2.02,0-4.04,0-6.06,0-2.02,0-4.04,0-6.07,0-.55-.43-1.01-1-1.01h-13.69c-.55,0-.99.46-.99,1.01,0,2.03,0,4.04,0,6.07,0,2.02,0,4.04,0,6.06,0,.55.43,1.01,1,1.01Z"/>
+            <path class="cfl-1" d="M262.49,48.95c-2.42-2.23-4.86-4.44-7.26-6.67,0,2.38,0,4.77,0,7.15,0,2.38,0,4.76-.02,7.14h-11.63c0-4.34,0-8.68,0-13.02,0-4.34,0-8.68,0-13.02h10.32c.94,0,1.8.33,2.51.97,2.4,2.22,4.85,4.44,7.26,6.66,2.4,2.21,4.84,4.44,7.29,6.66,0-2.38,0-4.76,0-7.14,0-2.38,0-4.76,0-7.15h11.65c0,4.34,0,8.68,0,13.02,0,4.34,0,8.68,0,13.02h-10.36c-.9,0-1.76-.33-2.46-.96-2.44-2.22-4.88-4.45-7.29-6.67Z"/>
+            <path class="cfl-1" d="M298.39,56.57c0-3.35,0-6.7,0-10.05,0-3.35,0-6.7-.02-10.05h-12.93c0-1.98,0-3.96.02-5.95h37.5c0,1.49,0,2.98,0,4.46,0,.82-.67,1.49-1.49,1.49h-11.46c.02,3.35.02,6.7.02,10.05,0,3.35,0,6.7,0,10.05h-11.65Z"/>
+          </g>
+        </g>
+        <g>
+          <path class="cfl-1" d="M123.08,77.11c0-2.41,1.85-4.13,4.33-4.13,1.38,0,2.53.5,3.29,1.41l-1.19,1.1c-.54-.62-1.21-.94-2.01-.94-1.49,0-2.56,1.05-2.56,2.56s1.06,2.56,2.56,2.56c.8,0,1.47-.32,2.01-.95l1.19,1.1c-.75.92-1.9,1.43-3.3,1.43-2.48,0-4.32-1.72-4.32-4.13Z"/>
+          <path class="cfl-1" d="M134.24,77.11c0-2.37,1.85-4.13,4.37-4.13s4.37,1.75,4.37,4.13-1.86,4.13-4.37,4.13-4.37-1.76-4.37-4.13ZM141.11,77.11c0-1.52-1.07-2.56-2.5-2.56s-2.5,1.04-2.5,2.56,1.07,2.56,2.5,2.56,2.5-1.04,2.5-2.56Z"/>
+          <path class="cfl-1" d="M154.67,73.12v7.99h-1.52l-3.98-4.85v4.85h-1.83v-7.99h1.53l3.97,4.85v-4.85h1.83Z"/>
+          <path class="cfl-1" d="M161.19,74.62h-2.56v-1.51h6.96v1.51h-2.56v6.48h-1.85v-6.48Z"/>
+          <path class="cfl-1" d="M174.42,79.39h-3.71l-.71,1.71h-1.89l3.56-7.99h1.83l3.57,7.99h-1.94l-.71-1.71ZM173.84,77.99l-1.27-3.06-1.27,3.06h2.53Z"/>
+          <path class="cfl-1" d="M188.19,78.92c0,1.38-1.1,2.18-3.19,2.18h-4.13v-7.99h3.9c2,0,3.02.83,3.02,2.08,0,.8-.41,1.41-1.06,1.76.89.29,1.46.97,1.46,1.97ZM182.71,74.51v1.88h1.84c.9,0,1.39-.32,1.39-.95s-.49-.94-1.39-.94h-1.84ZM186.33,78.73c0-.67-.51-.99-1.47-.99h-2.16v1.97h2.16c.96,0,1.47-.3,1.47-.98Z"/>
+          <path class="cfl-1" d="M192.57,73.12h1.85v7.99h-1.85v-7.99Z"/>
+          <path class="cfl-1" d="M199.28,73.12h1.85v6.48h4v1.51h-5.85v-7.99Z"/>
+          <path class="cfl-1" d="M209.14,73.12h1.85v7.99h-1.85v-7.99Z"/>
+          <path class="cfl-1" d="M215.85,73.12h3.63c2.61,0,4.4,1.57,4.4,3.99s-1.79,3.99-4.4,3.99h-3.63v-7.99ZM219.39,79.58c1.59,0,2.62-.95,2.62-2.48s-1.04-2.48-2.62-2.48h-1.69v4.95h1.69Z"/>
+          <path class="cfl-1" d="M233.39,79.39h-3.71l-.71,1.71h-1.89l3.56-7.99h1.83l3.57,7.99h-1.94l-.71-1.71ZM232.81,77.99l-1.27-3.06-1.27,3.06h2.53Z"/>
+          <path class="cfl-1" d="M239.85,73.12h3.63c2.61,0,4.4,1.57,4.4,3.99s-1.79,3.99-4.4,3.99h-3.63v-7.99ZM243.38,79.58c1.59,0,2.62-.95,2.62-2.48s-1.04-2.48-2.62-2.48h-1.69v4.95h1.69Z"/>
+          <path class="cfl-1" d="M258.42,79.62v1.48h-6.18v-7.99h6.03v1.48h-4.2v1.73h3.71v1.44h-3.71v1.85h4.35Z"/>
+          <g>
+            <path class="cfl-1" d="M129.27,95.04v1.48h-6.18v-7.99h6.03v1.48h-4.2v1.73h3.71v1.44h-3.71v1.85h4.35Z"/>
+            <path class="cfl-1" d="M141.75,90.02v2.11h3.7v1.48h-3.7v2.91h-1.85v-7.99h6.03v1.48h-4.19Z"/>
+            <path class="cfl-1" d="M150.17,88.53h1.85v7.99h-1.85v-7.99Z"/>
+            <path class="cfl-1" d="M164.2,88.53v7.99h-1.52l-3.98-4.85v4.85h-1.83v-7.99h1.53l3.97,4.85v-4.85h1.83Z"/>
+            <path class="cfl-1" d="M174.33,94.81h-3.71l-.71,1.71h-1.89l3.56-7.99h1.83l3.57,7.99h-1.94l-.71-1.71ZM173.75,93.4l-1.27-3.06-1.27,3.06h2.53Z"/>
+            <path class="cfl-1" d="M188.1,88.53v7.99h-1.52l-3.98-4.85v4.85h-1.83v-7.99h1.53l3.97,4.85v-4.85h1.83Z"/>
+            <path class="cfl-1" d="M198.9,94.13l1.19,1.1c-.72.89-1.81,1.38-3.13,1.43l-.1.43c.7.08.99.48.99.95,0,.7-.66,1.13-1.68,1.13-.4,0-.8-.09-1.06-.24l.27-.76c.22.1.47.17.74.17.42,0,.59-.15.59-.37,0-.19-.16-.33-.56-.33h-.39l.25-1.04c-2.08-.32-3.56-1.92-3.56-4.07,0-2.41,1.85-4.13,4.33-4.13,1.38,0,2.53.5,3.29,1.41l-1.19,1.1c-.54-.62-1.21-.94-2.01-.94-1.49,0-2.56,1.05-2.56,2.56s1.06,2.56,2.56,2.56c.8,0,1.47-.32,2.01-.95Z"/>
+            <path class="cfl-1" d="M209.4,94.81h-3.71l-.71,1.71h-1.89l3.56-7.99h1.83l3.57,7.99h-1.94l-.71-1.71ZM208.82,93.4l-1.27-3.06-1.27,3.06h2.53Z"/>
+            <path class="cfl-1" d="M215.23,95.73l.63-1.39c.67.49,1.68.83,2.64.83,1.1,0,1.54-.37,1.54-.86,0-1.49-4.64-.47-4.64-3.43,0-1.36,1.1-2.49,3.37-2.49,1,0,2.03.24,2.77.71l-.57,1.4c-.74-.42-1.51-.63-2.21-.63-1.1,0-1.52.41-1.52.91,0,1.47,4.64.46,4.64,3.39,0,1.33-1.11,2.48-3.39,2.48-1.27,0-2.54-.38-3.25-.92Z"/>
+          </g>
+        </g>
+        <g>
+          <path class="cfl-2" d="M0,68.39c0,17,13.78,30.78,30.78,30.78h68.39l-13.21-13.21h-50.17c-12.47,0-22.58-10.11-22.58-22.58V13.21h50.17c12.47,0,22.58,10.11,22.58,22.58v20.07h13.21v-25.08c0-17-13.78-30.78-30.78-30.78H0v68.39Z"/>
+          <path class="cfl-3" d="M62.44,34.24H24.01s0-12.85,0-12.85h25.58c7.1,0,12.85,5.75,12.85,12.85h0ZM36.78,77.73c-7.05,0-12.76-5.71-12.76-12.76v-22.28s38.21,0,38.21,0c7.14,0,12.94,5.79,12.94,12.94h0s-38.38,0-38.38,0v22.11"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  </a>
+  <a class="back" href="../index.html">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Voltar ao site
+  </a>
+</div>
+
+<main class="stage">
+
+  <!-- ENTRADA · NOME -->
+  <section class="step active" id="s1">
+    <div class="kicker">Diagnóstico gratuito</div>
+    <h2>Vamos entender o seu <em>momento</em> antes de falar de número.</h2>
+    <p class="sub">São 8 perguntas rápidas, quase todas de um toque só. Com elas a gente já chega na conversa sabendo o que você precisa — e se você tem direito a alguma condição especial.</p>
+
+    <div class="field">
+      <label for="nome">Como podemos te chamar?</label>
+      <input type="text" id="nome" placeholder="Seu nome" autocomplete="given-name" enterkeyhint="next">
+    </div>
+
+    <div class="error" id="e1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Escreva seu nome para continuar.</span></div>
+
+    <div class="actions">
+      <button class="btn btn-main" onclick="val1()">Começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hint">Nenhum dado é enviado sem você clicar no final.</p>
+  </section>
+
+  <!-- 1 · ORIGEM -->
+  <section class="step" id="s2">
+    <div class="kicker">Pergunta 1 de 8</div>
+    <h2>Como você chegou até a Confront?</h2>
+
+    <div class="options" id="grp-origem">
+      <button class="opt" type="button" data-radio="origem" data-next="3" data-value="NutriNoFront">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>NutriNoFront</strong><small>Conteúdos, cursos ou comunidade</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="origem" data-next="3" data-value="AmpliNutri">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>AmpliNutri</strong><small>Sou usuária(o) da plataforma</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="origem" data-reveal="wrap-indicacao" data-value="Indicação">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Indicação</strong><small>Alguém falou da Confront para mim</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="origem" data-next="3" data-value="Redes sociais">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Redes sociais</strong><small>Instagram, LinkedIn, YouTube</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="origem" data-next="3" data-value="Site / busca no Google">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Site ou busca no Google</strong></span>
+      </button>
+    </div>
+
+    <div class="field reveal-field" id="wrap-indicacao" style="margin-top:20px">
+      <label for="indicou">Quem indicou? <span>(opcional, mas a gente gosta de agradecer)</span></label>
+      <input type="text" id="indicou" placeholder="Nome de quem indicou">
+    </div>
+
+    <div class="actions" id="act-origem" style="display:none">
+      <button class="btn btn-ghost" onclick="go(1)">Voltar</button>
+      <button class="btn btn-main" onclick="go(3)">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="actions" id="act-origem-simples"><button class="btn btn-ghost" onclick="go(1)">Voltar</button></div>
+  </section>
+
+  <!-- 2 · CRN -->
+  <section class="step" id="s3">
+    <div class="kicker">Pergunta 2 de 8</div>
+    <h2>Em que ano você tirou seu registro no <em>CRN</em>?</h2>
+    <p class="sub">Perguntamos porque quem está no começo da carreira tem uma condição diferente aqui.</p>
+
+    <div class="options two" id="grp-crn">
+      <button class="opt" type="button" data-radio="crn" data-next="4" data-value="Ainda não tenho registro" data-novo="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Ainda não tenho</strong><small>Em processo ou prestes a tirar</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="crn" data-next="4" data-value="2026 (este ano)" data-novo="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>2026</strong><small>Este ano</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="crn" data-next="4" data-value="2025 (ano passado)" data-novo="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>2025</strong><small>Ano passado</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="crn" data-next="4" data-value="Entre 2022 e 2024">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Entre 2022 e 2024</strong></span>
+      </button>
+      <button class="opt" type="button" data-radio="crn" data-next="4" data-value="Antes de 2022">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Antes de 2022</strong></span>
+      </button>
+    </div>
+
+    <div class="actions"><button class="btn btn-ghost" onclick="go(2)">Voltar</button></div>
+  </section>
+
+  <!-- 3 · MOMENTO -->
+  <section class="step" id="s4">
+    <div class="kicker">Pergunta 3 de 8</div>
+    <h2>Qual o seu momento hoje?</h2>
+
+    <div class="options" id="grp-momento">
+      <button class="opt" type="button" data-radio="momento" data-next="5" data-value="Quero abrir meu CNPJ" data-pj="0">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Quero abrir meu CNPJ</strong><small>Atendo como pessoa física e quero me formalizar</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="momento" data-next="5" data-value="Já tenho CNPJ e quero trocar de contador" data-pj="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Já tenho CNPJ e quero trocar de contador</strong><small>Insatisfeita(o) com o atendimento atual</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="momento" data-next="5" data-value="Tenho CNPJ e quero revisar quanto pago de imposto" data-pj="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Tenho CNPJ, mas acho que pago imposto demais</strong><small>Quero uma revisão do enquadramento</small></span>
+      </button>
+      <button class="opt" type="button" data-radio="momento" data-next="5" data-value="Estou começando agora na profissão" data-pj="0" data-novo="1">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Estou começando agora na profissão</strong><small>Ainda montando o consultório</small></span>
+      </button>
+    </div>
+
+    <div class="actions"><button class="btn btn-ghost" onclick="go(3)">Voltar</button></div>
+  </section>
+
+  <!-- 4 · ATUAÇÃO -->
+  <section class="step" id="s5">
+    <div class="kicker">Pergunta 4 de 8</div>
+    <h2>Como você fatura hoje?</h2>
+    <p class="sub">Pode marcar mais de uma. Cada uma dessas tem uma tributação diferente.</p>
+
+    <div class="options two" id="grp-atuacao">
+      <label class="opt"><input type="checkbox" name="atuacao" value="Consultório presencial">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Consultório presencial</strong><small>Consultas no seu espaço ou em clínica</small></span></label>
+
+      <label class="opt"><input type="checkbox" name="atuacao" value="Atendimento online">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Atendimento online</strong><small>Consultas por vídeo</small></span></label>
+
+      <label class="opt"><input type="checkbox" name="atuacao" value="Cursos e infoprodutos">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Cursos e infoprodutos</strong><small>Mentoria, e-books, formações</small></span></label>
+
+      <label class="opt"><input type="checkbox" name="atuacao" value="Venda de produtos">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Venda de produtos</strong><small>Suplementos, marmitas, linha própria</small></span></label>
+
+      <label class="opt"><input type="checkbox" name="atuacao" value="Contratos com empresas ou clínicas">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Contratos PJ</strong><small>Clínicas, academias, indústria, escolas</small></span></label>
+
+      <label class="opt" data-other="atuacao"><input type="checkbox" name="atuacao" value="Outro">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Outro</strong><small>Docência, pesquisa, esportivo…</small></span></label>
+    </div>
+
+    <div class="field reveal-field" id="wrap-atuacao-outro" style="margin-top:18px">
+      <input type="text" id="atuacao_outro" placeholder="Conta pra gente qual é">
+    </div>
+
+    <div class="error" id="e5"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Selecione pelo menos uma opção.</span></div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="go(4)">Voltar</button>
+      <button class="btn btn-main" onclick="val5()">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 5 · FATURAMENTO -->
+  <section class="step" id="s6">
+    <div class="kicker">Pergunta 5 de 8</div>
+    <h2>Qual seu faturamento médio por mês?</h2>
+    <p class="sub">Só uma estimativa, somando tudo que entra pela nutrição.</p>
+
+    <div class="options two" id="grp-fat">
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="Ainda não faturo" data-num="0">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Ainda não faturo</strong></span></button>
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="Até R$ 3.000" data-num="3000">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Até R$ 3.000</strong></span></button>
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="R$ 3.000 a R$ 8.000" data-num="8000">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>R$ 3.000 a R$ 8.000</strong></span></button>
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="R$ 8.000 a R$ 15.000" data-num="15000">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>R$ 8.000 a R$ 15.000</strong></span></button>
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="R$ 15.000 a R$ 30.000" data-num="30000">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>R$ 15.000 a R$ 30.000</strong></span></button>
+      <button class="opt" type="button" data-radio="fat" data-next="7" data-value="Acima de R$ 30.000" data-num="60000">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Acima de R$ 30.000</strong></span></button>
+    </div>
+
+    <div class="actions"><button class="btn btn-ghost" onclick="go(5)">Voltar</button></div>
+  </section>
+
+  <!-- 6 · ESTRUTURA -->
+  <section class="step" id="s7">
+    <div class="kicker">Pergunta 6 de 8</div>
+    <h2>Como é a sua estrutura?</h2>
+
+    <div class="options" id="grp-estrutura">
+      <button class="opt" type="button" data-radio="estrutura" data-next="8" data-value="Trabalho sozinha(o)">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Trabalho sozinha(o)</strong><small>Sem funcionários registrados</small></span></button>
+      <button class="opt" type="button" data-radio="estrutura" data-next="8" data-value="Tenho 1 ou 2 colaboradores">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Tenho 1 ou 2 colaboradores</strong><small>Secretária, estagiária, auxiliar</small></span></button>
+      <button class="opt" type="button" data-radio="estrutura" data-next="8" data-value="Tenho equipe (3 ou mais)">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Tenho equipe (3 ou mais)</strong></span></button>
+      <button class="opt" type="button" data-radio="estrutura" data-next="8" data-value="Tenho sócios na clínica">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Tenho sócios na clínica</strong><small>Sociedade com outros profissionais</small></span></button>
+    </div>
+
+    <div class="actions"><button class="btn btn-ghost" onclick="go(6)">Voltar</button></div>
+  </section>
+
+  <!-- 7 · DORES -->
+  <section class="step" id="s8">
+    <div class="kicker">Pergunta 7 de 8</div>
+    <h2>O que mais te incomoda hoje?</h2>
+    <p class="sub">Pode marcar mais de uma. É por aqui que a gente começa a conversa.</p>
+
+    <div class="options two" id="grp-dor">
+      <label class="opt"><input type="checkbox" name="dor" value="Sinto que pago imposto demais">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Pago imposto demais</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Não entendo o que estou pagando">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Não entendo o que pago</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Meu contador não me responde">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Contador não responde</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Misturo dinheiro da PF com o da PJ">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Misturo PF com PJ</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Tenho dificuldade para emitir nota fiscal">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Dificuldade com nota fiscal</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Não sei se estou regular no CRN">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Dúvida sobre registro no CRN</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Não tenho controle financeiro nenhum">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Sem controle financeiro</strong></span></label>
+      <label class="opt"><input type="checkbox" name="dor" value="Não sei por onde começar">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Não sei por onde começar</strong></span></label>
+    </div>
+
+    <div class="error" id="e8"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Marque pelo menos uma opção.</span></div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="go(7)">Voltar</button>
+      <button class="btn btn-main" onclick="val8()">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 8 · PRAZO + OBSERVAÇÃO -->
+  <section class="step" id="s9">
+    <div class="kicker">Pergunta 8 de 8</div>
+    <h2>Quando você quer resolver isso?</h2>
+
+    <div class="options" id="grp-prazo">
+      <button class="opt" type="button" data-radio="prazo" data-value="O quanto antes">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>O quanto antes</strong><small>É prioridade agora</small></span></button>
+      <button class="opt" type="button" data-radio="prazo" data-value="Nos próximos 30 dias">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Nos próximos 30 dias</strong><small>Estou me organizando</small></span></button>
+      <button class="opt" type="button" data-radio="prazo" data-value="Ainda estou pesquisando">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><strong>Ainda estou pesquisando</strong><small>Quero entender antes de decidir</small></span></button>
+    </div>
+
+    <div class="field" style="margin-top:26px">
+      <label for="obs">Quer adiantar alguma coisa? <span>(opcional)</span></label>
+      <textarea id="obs" placeholder="Ex.: abri o CNPJ em 2023 e nunca revisei o regime…"></textarea>
+    </div>
+
+    <div class="error" id="e9"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Escolha um prazo para continuar.</span></div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="go(8)">Voltar</button>
+      <button class="btn btn-main" onclick="val9()">Ver meu diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="step" id="s10">
+    <div class="final">
+      <div class="final-badge">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Perfil montado
+      </div>
+      <h2 id="final-title">Prontinho!</h2>
+      <p id="final-lead"></p>
+
+      <div id="perk"></div>
+      <div class="notes" id="notes"></div>
+
+      <div class="cta-wrap">
+        <a href="#" id="wa" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37s-1.05 1.03-1.05 2.5 1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.71.63.72.23 1.38.2 1.9.12.58-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.44 9.44 0 0 1-4.8-1.32l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.35 9.35 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.34 11.34 0 0 0 12.04.5C5.79.5.7 5.58.7 11.83c0 2 .52 3.95 1.52 5.67L.6 23.5l6.15-1.61a11.32 11.32 0 0 0 5.29 1.35h.01c6.25 0 11.34-5.08 11.34-11.33a11.26 11.26 0 0 0-3.31-8.02"/></svg>
+          <span id="wa-label">Enviar para a Confront</span>
+        </a></div>
+
+
+      <div class="incl">
+        <h3>Incluso para todo cliente Confront</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Certificado digital eCNPJ grátis.</b> Economia de aproximadamente R$ 250 todo ano.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Sistema emissor de notas fiscais.</b> Rapidez e agilidade, sem custo para nossos clientes.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Auxílio na emissão de nota.</b> Não mandamos um manual: auxiliamos e ensinamos todo o processo.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Assessorias mensais gratuitas.</b> Reunião para manter a menor tributação legal.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Registro da empresa no CRN-PJ.</b> Com as isenções corretas no conselho.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Organização do pró-labore.</b> Seu salário oficial definido para proteger sua PF.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Atendimento humano de verdade.</b> WhatsApp, vídeo ou ligação com um contador.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Formação em gestão.</b> A parte de empreender que a faculdade não ensinou.</span></li>
+        </ul>
+        <p class="nota">O sistema emissor de notas está sujeito à disponibilidade no seu município e na instituição financeira. Confirmamos isso no atendimento.</p>
+      </div>
+
+      <div class="summary">
+        <h3>Resumo das respostas</h3>
+        <div id="rows"></div>
+      </div>
+
+      <div class="cta-wrap cta-fim">
+        <a href="#" id="wa2" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37s-1.05 1.03-1.05 2.5 1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.71.63.72.23 1.38.2 1.9.12.58-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.44 9.44 0 0 1-4.8-1.32l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.35 9.35 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.34 11.34 0 0 0 12.04.5C5.79.5.7 5.58.7 11.83c0 2 .52 3.95 1.52 5.67L.6 23.5l6.15-1.61a11.32 11.32 0 0 0 5.29 1.35h.01c6.25 0 11.34-5.08 11.34-11.33a11.26 11.26 0 0 0-3.31-8.02"/></svg>
+          <span id="wa-label2">Enviar para a Confront</span>
+        </a></div>
+
+      <p class="fineprint">Ao enviar, abrimos o WhatsApp com suas respostas já escritas — é só apertar enviar. Quem responde é um contador, não um robô.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL = 8;                 // perguntas numeradas (s2..s9)
+  var FIM   = 10;                // tela de resultado
+  var FONE  = "5547996816214";
+  var cur   = 1;
+
+  var $  = function(id){ return document.getElementById(id); };
+  var $$ = function(sel,ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(sel)); };
+
+  /* ---------- navegação ---------- */
+  function go(n){
+    $$(".step").forEach(function(s){ s.classList.remove("active"); });
+    var el = $("s"+n);
+    if(!el) return;
+    el.classList.add("active");
+    cur = n;
+    var pct = n === 1 ? 4 : (n >= FIM ? 100 : ((n-1)/TOTAL)*100);
+    $("bar").style.width = pct + "%";
+    window.scrollTo({top:0, behavior:"auto"});
+    var campo = el.querySelector("input[type=text]");
+    if(campo && window.innerWidth > 640) setTimeout(function(){ campo.focus(); },420);
+  }
+  window.go = go;
+
+  /* ---------- escolha única ---------- */
+  $$("[data-radio]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var grupo = btn.getAttribute("data-radio");
+      $$('[data-radio="'+grupo+'"]').forEach(function(b){
+        b.classList.remove("selected");
+        b.removeAttribute("data-checked");
+      });
+      btn.classList.add("selected");
+      btn.setAttribute("data-checked","1");
+      esconderErros();
+
+      // opção que abre um campo extra em vez de avançar (ex.: Indicação)
+      var alvo = btn.getAttribute("data-reveal");
+      $$(".reveal-field", btn.closest(".step")).forEach(function(w){ w.classList.remove("on"); });
+      if(grupo === "origem"){
+        $("act-origem").style.display        = alvo ? "flex" : "none";
+        $("act-origem-simples").style.display = alvo ? "none" : "flex";
+      }
+      if(alvo){
+        $(alvo).classList.add("on");
+        setTimeout(function(){ var i = $(alvo).querySelector("input"); if(i) i.focus(); },120);
+        return;
+      }
+      var prox = btn.getAttribute("data-next");
+      if(prox) setTimeout(function(){ go(parseInt(prox,10)); }, 230);
+    });
+  });
+
+  function marcado(grupo){
+    return document.querySelector('[data-radio="'+grupo+'"][data-checked="1"]');
+  }
+  function valor(grupo){
+    var el = marcado(grupo);
+    return el ? el.getAttribute("data-value") : "Não informado";
+  }
+  function attr(grupo, nome){
+    var el = marcado(grupo);
+    return el ? el.getAttribute(nome) : null;
+  }
+
+  /* ---------- múltipla escolha ---------- */
+  $$('input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var card = cb.closest(".opt");
+      card.classList.toggle("selected", cb.checked);
+      if(card.getAttribute("data-other") === "atuacao"){
+        var w = $("wrap-atuacao-outro");
+        w.classList.toggle("on", cb.checked);
+        if(cb.checked) setTimeout(function(){ $("atuacao_outro").focus(); },120);
+      }
+      esconderErros();
+    });
+  });
+  function marcados(nome){
+    return $$('input[name="'+nome+'"]:checked').map(function(c){ return c.value; });
+  }
+
+  /* ---------- erros ---------- */
+  function esconderErros(){ $$(".error").forEach(function(e){ e.classList.remove("on"); }); }
+  function erro(id){ $(id).classList.add("on"); }
+  $$("input,textarea").forEach(function(f){ f.addEventListener("input", esconderErros); });
+
+  /* ---------- validações ---------- */
+  window.val1 = function(){
+    if($("nome").value.trim().length < 2){ erro("e1"); return; }
+    esconderErros(); go(2);
+  };
+  window.val5 = function(){
+    var sel = marcados("atuacao");
+    if(!sel.length){ erro("e5"); return; }
+    if(sel.indexOf("Outro") > -1 && !$("atuacao_outro").value.trim()){ erro("e5"); return; }
+    esconderErros(); go(6);
+  };
+  window.val8 = function(){
+    if(!marcados("dor").length){ erro("e8"); return; }
+    esconderErros(); go(9);
+  };
+  window.val9 = function(){
+    if(!marcado("prazo")){ erro("e9"); return; }
+    esconderErros(); montar();
+  };
+
+  /* ---------- Enter avança ---------- */
+  document.addEventListener("keydown", function(ev){
+    if(ev.key !== "Enter") return;
+    if((ev.target.tagName || "").toLowerCase() === "textarea") return;
+    if(cur === 1){ ev.preventDefault(); window.val1(); }
+    else if(cur === 5){ ev.preventDefault(); window.val5(); }
+    else if(cur === 8){ ev.preventDefault(); window.val8(); }
+    else if(cur === 9){ ev.preventDefault(); window.val9(); }
+  });
+
+  /* ---------- helpers de render ---------- */
+  var ESTRELA = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.9L21.5 9l-5.5 4.4 2 7.1L12 16.7 6 20.5l2-7.1L2.5 9l7.1-.1z"/></svg>';
+
+  function nota(titulo, texto){
+    return '<div class="note">' + ESTRELA + '<div><span class="tt">'+titulo+'</span><p>'+texto+'</p></div></div>';
+  }
+  function linha(rot, val){
+    return '<div class="row"><span>'+rot+'</span><span>'+esc(val)+'</span></div>';
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+
+  /* ---------- montagem do resultado ---------- */
+  function montar(){
+    var nome     = $("nome").value.trim();
+    var primeiro = nome.split(" ")[0];
+
+    var origem    = valor("origem");
+    var indicou   = $("indicou").value.trim();
+    var crn       = valor("crn");
+    var momento   = valor("momento");
+    var fatLabel  = valor("fat");
+    var estrutura = valor("estrutura");
+    var prazo     = valor("prazo");
+    var obs       = $("obs").value.trim();
+
+    var temPJ  = attr("momento","data-pj") === "1";
+    var novoM  = attr("momento","data-novo") === "1";
+    var novoC  = attr("crn","data-novo") === "1";
+
+    var atuacao = marcados("atuacao").map(function(v){
+      return v === "Outro" ? $("atuacao_outro").value.trim() : v;
+    });
+    var dores    = marcados("dor");
+    var doresTxt = dores.join(" ");
+    var atuaTxt  = atuacao.join(" ");
+
+    /* ---- condição especial ---- */
+    var canalProprio = (origem === "NutriNoFront" || origem === "AmpliNutri");
+    var indicacao    = (origem === "Indicação");
+    var inicio       = (novoC || novoM);
+    var elegivel     = inicio || indicacao || canalProprio;
+
+    var perk = "";
+    if(elegivel){
+      var motivo;
+      if(inicio)            motivo = "Você está no começo da carreira";
+      else if(indicacao)    motivo = "Você chegou por indicação" + (indicou ? " de " + esc(indicou) : "");
+      else                  motivo = "Você vem " + (origem === "AmpliNutri" ? "da AmpliNutri" : "do NutriNoFront");
+
+      perk = '<div class="perk">'
+        + '<span class="perk-tag">Condição liberada</span>'
+        + '<h3>Programa Início de Carreira</h3>'
+        + '<p>' + motivo + ' — então além da abertura do CNPJ sem honorários, nos primeiros meses você paga <strong>apenas o custo operacional</strong>. Sem mensalidade cheia enquanto a empresa ainda não anda sozinha.</p>'
+        + '<p>Queremos ser sócios do seu crescimento, não mais um boleto.</p>'
+        + '<p class="cond">Válido por 2 meses ou até a receita de R$ 3.500,00 somando PF e PJ. A abertura sem honorários considera endereço fiscal local ao escritório; outras localidades, sob consulta. Confirmamos tudo no atendimento.</p>'
+        + '</div>';
+    }
+
+    /* ---- pontos de atenção ---- */
+    var notas = [];
+
+    // Fator R: vale para qualquer nutricionista no Simples, com ou sem CNPJ aberto.
+    if(temPJ){
+      notas.push(nota("Fator R: a diferença entre 6% e 15,5%",
+        "Nutrição é uma das atividades em que o Simples olha o <strong>Fator R</strong> — quanto da sua receita dos últimos 12 meses saiu como folha e pró-labore. Passando de 28%, você é tributada pelo Anexo III, que começa em 6%. Abaixo disso, cai no Anexo V, que começa em 15,5%. Muita gente paga o Anexo V sem saber, só porque o pró-labore nunca foi calibrado. É a primeira conta que fazemos na sua empresa."));
+    } else {
+      notas.push(nota("Nascer já no Anexo III",
+        "Nutrição entra na regra do <strong>Fator R</strong>: se a folha e o pró-labore dos últimos 12 meses passam de 28% da receita, você é tributada pelo Anexo III (a partir de 6%); abaixo disso, pelo Anexo V (a partir de 15,5%). Definimos o pró-labore já na abertura para você começar do lado certo, em vez de descobrir isso depois de um ano pagando a mais."));
+    }
+
+    if(momento.indexOf("trocar") > -1){
+      notas.push(nota("Migração sem custo",
+        "A troca não tem custo, mas ela tem um rito: é preciso comunicar o contador atual e solicitar formalmente a transferência da responsabilidade técnica. Quem conduz essa conversa somos nós, com você acompanhando cada passo — e nada disso é cobrado à parte. Na passagem conferimos o que ficou pendente e se o enquadramento estava correto."));
+    }
+    if(atuaTxt.indexOf("Cursos") > -1 || atuaTxt.indexOf("produtos") > -1){
+      notas.push(nota("Mais de uma atividade no mesmo CNPJ",
+        "Consulta, curso e venda de produto têm tributação diferente. Deixar tudo em um CNAE só é um dos erros mais caros que a gente encontra — e um dos mais fáceis de arrumar."));
+    }
+    if(doresTxt.indexOf("CRN") > -1 || crn === "Ainda não tenho registro"){
+      notas.push(nota("Registro no CRN",
+        "Empresa de nutrição precisa de registro no Conselho Regional, e existem isenções que quase ninguém pede. Conferimos sua situação para você atuar sem risco de multa."));
+    }
+    if(doresTxt.indexOf("nota fiscal") > -1){
+      notas.push(nota("Nota fiscal na prática",
+        "Não mandamos um PDF explicando. Fazemos a primeira nota junto com você, na tela, até sair sozinha."));
+    }
+    if(doresTxt.indexOf("PF com") > -1 || doresTxt.indexOf("controle") > -1){
+      notas.push(nota("Separar PF de PJ",
+        "Enquanto o dinheiro está no mesmo bolso, não dá para saber quanto a empresa realmente dá de lucro — e nem qual pró-labore faz sentido."));
+    }
+
+    notas = notas.slice(0,4);
+
+    /* ---- textos ---- */
+    $("final-title").innerHTML = primeiro
+      ? esc(primeiro) + ", seu perfil está montado."
+      : "Seu perfil está montado.";
+
+    var urgente = prazo.indexOf("quanto antes") > -1;
+    $("final-lead").textContent = urgente
+      ? "Separamos os pontos que vamos revisar primeiro com você. Manda a mensagem que o retorno sai ainda hoje, em horário comercial."
+      : "Separamos abaixo os pontos que merecem atenção no seu caso. Sem compromisso — é só um ponto de partida para a conversa.";
+
+    $("perk").innerHTML  = perk;
+    $("notes").innerHTML = notas.join("");
+
+    $("rows").innerHTML =
+        linha("Como chegou", origem + (indicou ? " (" + indicou + ")" : ""))
+      + linha("Registro CRN", crn)
+      + linha("Momento", momento)
+      + linha("Atuação", atuacao.join(", ") || "—")
+      + linha("Faturamento", fatLabel)
+      + linha("Estrutura", estrutura)
+      + linha("Prioridades", dores.join(", "))
+      + linha("Prazo", prazo);
+
+    var rotulo = urgente ? "Quero falar agora" : "Enviar para a Confront";
+    $("wa-label").textContent  = rotulo;
+    $("wa-label2").textContent = rotulo;
+
+    /* ---- mensagem do WhatsApp ---- */
+    var L = [];
+    L.push("Olá! Fiz o diagnóstico no site da Confront e gostaria de conversar.");
+    L.push("");
+    L.push("*Nome:* " + nome);
+    L.push("*Como conheci:* " + (indicou ? "Indicação de " + indicou : origem));
+    L.push("*Registro CRN:* " + crn);
+    L.push("*Momento:* " + momento);
+    L.push("*Como faturo:* " + (atuacao.join(", ") || "—"));
+    L.push("*Faturamento mensal:* " + fatLabel);
+    L.push("*Estrutura:* " + estrutura);
+    L.push("*Principais dores:* " + dores.join("; "));
+    L.push("*Prazo:* " + prazo);
+    if(obs) L.push("*Observações:* " + obs);
+    if(elegivel) L.push("\n_O site indicou que eu me encaixo no Programa Início de Carreira._");
+
+    var link = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(L.join("\n"));
+    $("wa").href  = link;
+    $("wa2").href = link;
+
+    go(FIM);
+  }
+
+  go(1);
+})();
+</script>
+</body>
+</html>
