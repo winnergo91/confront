@@ -368,19 +368,19 @@
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Faturamento Mensal (R$)</label>
-                        <input type="number" id="page_faturamento" class="calc-input" value="4000" oninput="calcularTudo('page_')">
+                        <input type="number" id="page_faturamento" class="calc-input" value="4000">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Pró-labore (R$) 28%</label>
-                        <input type="number" id="page_prolabore" class="calc-input" value="1621" oninput="calcularTudo('page_')">
+                        <input type="number" id="page_prolabore" class="calc-input" value="1621">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Custos Fixos PJ (R$)</label>
-                        <input type="number" id="page_custoPJ" class="calc-input" value="500" oninput="calcularTudo('page_')">
+                        <input type="number" id="page_custoPJ" class="calc-input" value="500">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Custos Autônomo (R$)</label>
-                        <input type="number" id="page_custoPF" class="calc-input" value="200" oninput="calcularTudo('page_')">
+                        <input type="number" id="page_custoPF" class="calc-input" value="200">
                     </div>
                 </div>
             </div>
@@ -512,9 +512,8 @@
             </div>
         </div>
     </footer>
-    <!-- Motor do Simulador Fiscal: o mesmo da prévia na página inicial -->
-    <script src="../assets/js/simulador.js"></script>
-    <script>document.addEventListener('DOMContentLoaded', () => calcularTudo('page_'));</script>
+    <!-- Simulador Fiscal: o mesmo da prévia na página inicial; liga-se sozinho -->
+    <script src="../assets/js/simulador.js?v=2026-12-25" defer></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
