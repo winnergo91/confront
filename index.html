@@ -531,7 +531,9 @@
         <!-- SIMULADOR (PRÉVIA)
              Mesma conta da página /simulador/ (assets/js/simulador.js). Só o
              faturamento muda aqui; o pró-labore acompanha em 28% (o mínimo do
-             Fator R) e os custos ficam nos valores padrão do simulador. -->
+             Fator R, nunca abaixo de um salário mínimo) e os custos ficam nos
+             valores padrão do simulador. Três cenários: empresa, autônomo com
+             INSS de 20% e autônomo com INSS de 11% (desde 23/12/2026). -->
         <section id="simulador" class="py-24 bg-dark-base border-b border-dark-border">
             <div class="container mx-auto px-6">
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -566,12 +568,19 @@
                                 </div>
                                 <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pj" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0"></div></div>
                             </div>
-                            <div id="mini_card-pf" class="bg-black/40 border border-white/10 rounded-xl p-4 transition-all duration-300">
+                            <div id="mini_card-pf20" class="bg-black/40 border border-white/10 rounded-xl p-4 mb-3 transition-all duration-300">
                                 <div class="flex justify-between items-center gap-4 mb-2">
-                                    <span class="text-white font-bold uppercase tracking-widest text-[9px]">Cenário Autônomo</span>
-                                    <span class="flex items-baseline gap-2"><span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span><span id="mini_res_pf_liq" class="text-xl font-anton text-white tracking-tighter whitespace-nowrap"></span></span>
+                                    <span class="text-white font-bold uppercase tracking-widest text-[9px]">Autônomo · INSS 20%</span>
+                                    <span class="flex items-baseline gap-2"><span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span><span id="mini_res_pf20_liq" class="text-xl font-anton text-white tracking-tighter whitespace-nowrap"></span></span>
                                 </div>
-                                <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pf" class="h-full bg-gray-500 rounded-full transition-all duration-300" style="width: 0"></div></div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pf20" class="h-full bg-gray-500 rounded-full transition-all duration-300" style="width: 0"></div></div>
+                            </div>
+                            <div id="mini_card-pf11" class="bg-black/40 border border-white/10 rounded-xl p-4 transition-all duration-300">
+                                <div class="flex justify-between items-center gap-4 mb-2">
+                                    <span class="text-white font-bold uppercase tracking-widest text-[9px]">Autônomo · INSS 11%</span>
+                                    <span class="flex items-baseline gap-2"><span class="text-gray-500 text-[9px] uppercase font-bold">Líquido</span><span id="mini_res_pf11_liq" class="text-xl font-anton text-white tracking-tighter whitespace-nowrap"></span></span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div id="mini_barra_pf11" class="h-full bg-gray-500 rounded-full transition-all duration-300" style="width: 0"></div></div>
                             </div>
 
                             <div class="mt-5 p-4 rounded-xl bg-brand/5 border border-brand/20 text-center">
@@ -910,18 +919,18 @@
             const miniRange = document.getElementById('mini_range');
             if (miniRange) {
                 const fmtMini = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                const lerMini = (id) => parseFloat((document.getElementById(id).innerText || '').replace(/[^\d,-]/g, '').replace(',', '.')) || 0;
                 const atualizaMini = () => {
                     const fat = Number(miniRange.value);
                     document.getElementById('mini_faturamento').value = fat;
-                    document.getElementById('mini_prolabore').value = Math.ceil(fat * 0.28);
+                    document.getElementById('mini_prolabore').value = Math.max(Math.ceil(fat * 28 / 100), simularCenarios.SALARIO_MINIMO);
                     document.getElementById('mini_fat_txt').innerText = fmtMini(fat);
-                    calcularTudo('mini_');
-                    const pj = lerMini('mini_res_pj_liq');
-                    const pf = lerMini('mini_res_pf_liq');
-                    const maior = Math.max(pj, pf, 1);
-                    document.getElementById('mini_barra_pj').style.width = Math.max(3, (pj / maior) * 100) + '%';
-                    document.getElementById('mini_barra_pf').style.width = Math.max(3, (pf / maior) * 100) + '%';
+                    // Três cenários: empresa, autônomo com INSS de 20% e com INSS de 11%.
+                    const r = calcularTudo('mini_');
+                    if (!r) return;
+                    const maior = Math.max(r.pj.liquido, r.pf20.liquido, r.pf11.liquido, 1);
+                    ['pj', 'pf20', 'pf11'].forEach((k) => {
+                        document.getElementById('mini_barra_' + k).style.width = Math.max(3, (r[k].liquido / maior) * 100) + '%';
+                    });
                 };
                 miniRange.addEventListener('input', atualizaMini);
                 atualizaMini();
