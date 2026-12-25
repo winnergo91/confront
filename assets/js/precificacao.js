@@ -27,10 +27,11 @@
  *
  * AUTÔNOMO — pessoa física
  *  - CBS e IBS a partir de 2027 (LC 214/2025). Nutrição: 60% de redução (art.
- *    130 e Anexo III, item 22, NBS 1.2301.99.00). Alíquota de referência da
- *    CBS de 2027: 11,3%, calculada pelo TCU (Acórdão 2.933/2026); o Senado a
- *    fixa até 15/12/2026 — se não fixar, vale a do TCU. 11,3% × 40% = 4,5%,
- *    campo editável na tela.
+ *    130 e Anexo III, item 22, NBS 1.2301.99.00). Referência de 2027: 10,5%
+ *    (Resolução do Senado 61/2026; o TCU tinha calculado 11,3%), que a lei
+ *    divide em CBS 10,4% (art. 347) + IBS 0,1% (art. 344). Com a redução:
+ *    4,16% + 0,04% = 4,2%, valor inicial do campo editável na tela
+ *    (confirmado pelo escritório em 23/12/2026).
  *  - Base da CBS/IBS (LC 214, art. 12, § 2º): não inclui a própria CBS/IBS
  *    (inciso I — "por fora") nem, de 2026 a 2032, o ISS (inciso V).
  *  - Nanoempreendedor (LC 214, art. 26, IV): pessoa física com receita abaixo
