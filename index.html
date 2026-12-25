@@ -909,33 +909,11 @@
     </div>
 
     <!-- Scripts -->
-    <!-- Motor do Simulador Fiscal: o mesmo da página /simulador/ -->
-    <script src="assets/js/simulador.js"></script>
+    <!-- Simulador Fiscal: o mesmo da página /simulador/. Liga-se sozinho à
+         prévia (mini_range); o ?v= obriga o navegador a buscar o arquivo novo. -->
+    <script src="assets/js/simulador.js?v=2026-12-25" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // --- PRÉVIA DO SIMULADOR ---
-            // Só o faturamento muda; o pró-labore acompanha em 28% (mínimo do
-            // Fator R) e os custos ficam nos padrões do simulador.
-            const miniRange = document.getElementById('mini_range');
-            if (miniRange) {
-                const fmtMini = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                const atualizaMini = () => {
-                    const fat = Number(miniRange.value);
-                    document.getElementById('mini_faturamento').value = fat;
-                    document.getElementById('mini_prolabore').value = Math.max(Math.ceil(fat * 28 / 100), simularCenarios.SALARIO_MINIMO);
-                    document.getElementById('mini_fat_txt').innerText = fmtMini(fat);
-                    // Três cenários: empresa, autônomo com INSS de 20% e com INSS de 11%.
-                    const r = calcularTudo('mini_');
-                    if (!r) return;
-                    const maior = Math.max(r.pj.liquido, r.pf20.liquido, r.pf11.liquido, 1);
-                    ['pj', 'pf20', 'pf11'].forEach((k) => {
-                        document.getElementById('mini_barra_' + k).style.width = Math.max(3, (r[k].liquido / maior) * 100) + '%';
-                    });
-                };
-                miniRange.addEventListener('input', atualizaMini);
-                atualizaMini();
-            }
-            
             // --- MODAL LÓGICA (Genérica para os dois modais) ---
             function setupModal(modalId, openBtns, closeId, backdropId) {
                 const modal = document.getElementById(modalId);
